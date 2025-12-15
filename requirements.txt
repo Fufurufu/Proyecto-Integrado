@@ -1,0 +1,29 @@
+# Requirements for backend (Django REST API)
+Django>=4.2,<6
+djangorestframework>=3.14
+djangorestframework-simplejwt>=5.0
+django-cors-headers>=4.0
+django-storages>=1.13
+python-dotenv>=1.0
+mysqlclient>=2.1
+Pillow>=9.0
+boto3>=1.26
+gunicorn>=20.1
+whitenoise>=6.4
+
+# Optional / dev
+# pytest
+# factory-boy
+
+# Notas:
+# - En Windows la instalación de `mysqlclient` puede requerir herramientas de compilación (Visual C++).
+#   Como alternativa puedes usar `PyMySQL` (implementación en Python):
+#
+#   pip install PyMySQL
+#
+#   Y añadir al inicio de `backend/__init__.py` o antes de las importaciones de Django:
+#
+#   import pymysql
+#   pymysql.install_as_MySQLdb()
+#
+# - `django-storages` requiere `boto3` si usas S3 para almacenar archivos estáticos o media.

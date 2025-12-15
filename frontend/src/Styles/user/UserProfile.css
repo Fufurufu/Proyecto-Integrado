@@ -1,0 +1,100 @@
+.user-profile-container {
+  padding: 2rem;
+}
+
+.profile-title {
+  color: #c00000;
+  margin-bottom: 1.5rem;
+}
+
+/* CARD PRINCIPAL */
+.profile-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  display: flex;
+  gap: 2rem;
+}
+
+/* Center profile card and limit width */
+.profile-card { max-width: 920px; margin: 0 auto; }
+
+/* IZQUIERDA */
+.profile-left {
+  width: 250px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .profile-card { flex-direction: column; align-items: center; }
+  .profile-left { width: 100%; }
+}
+
+.profile-photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.role {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* DERECHA */
+.profile-right {
+  flex: 1;
+}
+
+.input-group {
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* BOTONES */
+.profile-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-edit,
+.btn-password {
+  padding: 0.7rem 1.3rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.btn-edit {
+  background: #c00000;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #a00000;
+}
+
+.btn-password {
+  background: #333;
+  color: white;
+}
+
+.btn-password:hover {
+  background: #111;
+}

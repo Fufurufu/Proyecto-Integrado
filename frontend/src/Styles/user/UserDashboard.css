@@ -1,0 +1,127 @@
+.dashboard-user {
+  padding: 2rem;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  color: #c00000;
+  font-size: 2rem;
+}
+
+.dashboard-header p {
+  margin: 0.4rem 0 1.5rem;
+  color: #555;
+}
+
+/* GRID */
+.dashboard-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* CARDS */
+.dashboard-card {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #1a1a1a;
+}
+
+.dashboard-card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0.5rem 0 1rem;
+}
+
+.card-meta {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.6rem;
+}
+
+.card-meta.small {
+  color: #999;
+}
+
+.upcoming-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.upcoming-list li span {
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.cancel-btn {
+  background: #c00000;
+  color: white;
+  border: none;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.cancel-btn:hover { background: #a00000; }
+
+.action-btn {
+  background: #c00000;
+  color: white;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.dashboard-card .card-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.dashboard-card .card-actions .cancel-btn {
+  background: transparent;
+  color: #c00000;
+  border: 1px solid rgba(192,0,0,0.12);
+  padding: 0.45rem 0.75rem;
+  border-radius: 10px;
+}
+
+.dashboard-card .card-actions .cancel-btn:hover { background: rgba(192,0,0,0.05); }
+
+.dashboard-card button {
+  background: #c00000;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  width: fit-content;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.dashboard-card button:hover {
+  background: #a00000;
+}

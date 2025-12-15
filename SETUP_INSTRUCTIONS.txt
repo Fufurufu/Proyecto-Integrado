@@ -1,0 +1,130 @@
+Instrucciones para configurar y ejecutar el proyecto localmente (backend + frontend)
+
+Este documento describe los pasos para clonar el repositorio y arrancar el backend (API Django REST) y el frontend (React) en una máquina nueva.
+
+Requisitos previos (instalar primero)
+- Python 3.10 o 3.11 (recomendado). Asegúrate de que `python` o `python3` esté en el PATH.
+- Node.js 16+ y `npm` o `yarn` para el frontend.
+- MySQL (u otra BD compatible) o usar Docker (ver sección de Docker).
+- Git
+- Para Linux: herramientas de compilación necesarias para `mysqlclient` (Debian/Ubuntu: `build-essential default-libmysqlclient-dev`).
+- Para Windows: Visual Studio Build Tools si vas a instalar `mysqlclient`; como alternativa usa `PyMySQL` (instrucciones más abajo).
+
+1) Clonar el repositorio
+
+```bash
+git clone <url-de-tu-repositorio>
+cd Proyecto-Integrado-main
+```
+
+2) Preparar el entorno del backend (entorno virtual)
+
+Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Linux / macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+3) Instalar dependencias de Python
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Notas sobre Windows y MySQL:
+- `mysqlclient` requiere herramientas de compilación en C. Si no quieres instalarlas en Windows, puedes usar `PyMySQL` (pure-Python):
+
+```bash
+pip install PyMySQL
+```
+
+Luego, antes de las importaciones de Django (por ejemplo en `backend/__init__.py`), añade:
+
+```python
+import pymysql
+pymysql.install_as_MySQLdb()
+```
+
+Alternativamente instala Visual C++ Build Tools y `mysqlclient` debería compilar.
+
+4) Variables de entorno
+
+- Copia ` .env.example` a `.env` en la raíz del proyecto (junto a `backend/`):
+
+```bash
+cp .env.example .env   # Linux/macOS
+copy .env.example .env # PowerShell (Windows)
+```
+
+- Edita `.env` y configura las variables siguientes (explicadas en `.env.ejemplo`):
+  - `SECRET_KEY`: clave secreta de Django (usa una cadena fuerte en producción).
+  - `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`: credenciales de la base de datos.
+  - `CORS_ORIGINS`: orígenes permitidos para CORS (por ejemplo `http://localhost:3000`).
+  - Opcional: configuración de correo y claves AWS/S3 si se usan esas funcionalidades.
+
+5) Migraciones y usuario administrativo
+
+```bash
+# Desde la raíz del proyecto, con el entorno virtual activado:
+cd backend
+python manage.py migrate
+python manage.py createsuperuser
+
+# (Opcional) si existe un comando de gestión para datos de ejemplo:
+python manage.py create_test_data
+```
+
+6) Archivos estáticos y medios (opcional en desarrollo)
+
+```bash
+# Si usas `whitenoise` o sirves estáticos en producción:
+python manage.py collectstatic --noinput
+```
+
+7) Iniciar servidor del backend
+
+```bash
+# Servidor de desarrollo
+python manage.py runserver 0.0.0.0:8000
+```
+
+La API estará en http://127.0.0.1:8000/ o http://localhost:8000/.
+
+8) Preparar el frontend (React)
+
+```bash
+# Abrir una nueva terminal, desde la raíz del proyecto:
+cd frontend
+npm install
+npm start
+```
+
+El servidor de desarrollo del frontend suele correr en http://localhost:3000 y llama a la API configurada en `frontend/src/api.js`.
+
+9) Probar la aplicación
+
+- Accede al admin de Django con el superusuario creado en el paso 5 para verificar datos administrativos.
+- Usa la UI del frontend para iniciar sesión como usuario, crear reservas, y comprobar notificaciones.
+
+Solución de problemas comunes
+- Fallo al compilar `mysqlclient`: instala las dependencias de compilación del sistema o usa `PyMySQL` como se describe arriba.
+- Conflicto de puertos: asegúrate de que 3000 (frontend) y 8000 (backend) estén libres o cambia los puertos.
+- Errores CORS: añade `http://localhost:3000` a `CORS_ORIGINS` en `.env`.
+- Variables de entorno faltantes: revisa `.env` y reinicia el servidor tras cambios.
+
+Opcional: Docker (instalación rápida y reproducible)
+- Si prefieres evitar instalar Python/Node localmente, puedo generar `Dockerfile` y `docker-compose.yml` que levanten la aplicación y un contenedor MySQL. Dime si quieres que los cree.
+
+Opcional: fijar versiones exactas
+- Para máxima reproducibilidad ejecuta `pip freeze > requirements.txt` y coméntalo/adjúntalo al repositorio.
+
+Eso es todo — siguiendo estos pasos tanto el backend como el frontend deberían ejecutarse localmente. Si subes el repositorio a GitHub, en otra máquina solo hay que clonar y repetir los pasos anteriores.

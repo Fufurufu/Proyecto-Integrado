@@ -1,0 +1,158 @@
+/* ============================
+   RESET GLOBAL PROFESIONAL
+   ============================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: "Poppins", sans-serif;
+  background: #f5f6fa;
+  color: #1a1a1a;
+  height: 100%;
+  width: 100%;
+}
+
+:root {
+  --brand-red: #c00000;
+  --brand-deep: #9a0000;
+  --bg-page: #f5f6fa;
+  --card-bg: #ffffff;
+  --muted: #777777;
+  --shadow-1: 0 6px 20px rgba(0,0,0,0.06);
+  --radius-lg: 12px;
+}
+
+/* Quitar estilos viejos del navegador */
+button, input, select {
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Scrollbar limpia y moderna */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c00000;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Contenedores globales */
+.page-container,
+.dashboard-user,
+.user-profile-container {
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+/* Utility: Card */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+/* Buttons */
+.btn {
+  background: var(--brand-red);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn:hover { background: var(--brand-deep); }
+.btn-outline {
+  background: transparent;
+  color: var(--brand-red);
+  border: 1px solid rgba(192,0,0,0.12);
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Small button variants */
+.btn-small { padding: 0.35rem 0.6rem; border-radius: 8px; }
+.btn-small-outline { background: transparent; border: 1px solid rgba(192,0,0,0.12); color: var(--brand-red); }
+
+/* Subtle helper text */
+.muted { color: var(--muted); }
+
+/* Card header */
+.card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; }
+.card-title { font-weight:700; color:var(--brand-red); }
+
+/* Animación suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SweetAlert2 theme overrides to match project branding */
+.swal2-popup {
+  font-family: "Poppins", sans-serif;
+  border-radius: 12px !important;
+  padding: 1.25rem !important;
+}
+
+.swal2-title {
+  font-weight: 600;
+  color: #b30000; /* project red */
+}
+
+.swal2-content {
+  color: #333;
+  margin-top: 0.5rem;
+}
+
+.swal2-styled.swal2-confirm {
+  background: #b30000 !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 8px !important;
+}
+
+.swal2-styled.swal2-cancel {
+  background: #e9e9e9 !important;
+  color: #333 !important;
+  border: none !important;
+  padding: 0.45rem 0.9rem !important;
+  border-radius: 8px !important;
+}
+
+.swal2-icon.swal2-warning {
+  background-color: #ffd6d6 !important;
+  color: #b30000 !important;
+}
+
+/* Make input fields in SweetAlert2 match project inputs */
+.swal2-input, .swal2-textarea {
+  border-radius: 6px !important;
+  border: 1px solid #ddd !important;
+  padding: 0.6rem !important;
+  font-family: inherit !important;
+}
+
+/* Ensure responsive width */
+.swal2-popup {
+  max-width: 520px !important;
+}
